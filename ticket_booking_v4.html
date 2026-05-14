@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineMax — Билет брондау</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg:        #0D0F1A;
+  --bg2:       #12152A;
+  --bg3:       #181B2E;
+  --bg4:       #1E2238;
+  --surface:   #252844;
+  --accent:    #E8C14A;
+  --accent2:   #F5D876;
+  --accent-bg: rgba(232,193,74,0.12);
+  --accent-bg2:rgba(232,193,74,0.06);
+  --teal:      #4ECDC4;
+  --teal-bg:   rgba(78,205,196,0.12);
+  --rose:      #FF6B6B;
+  --rose-bg:   rgba(255,107,107,0.12);
+  --amber:     #E8C14A;
+  --amber-bg:  rgba(232,193,74,0.12);
+  --text:      #F0EEF8;
+  --text2:     #9B97B2;
+  --text3:     #5C587A;
+  --border:    rgba(255,255,255,0.06);
+  --border2:   rgba(255,255,255,0.10);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow:    0 6px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+  --r:         16px;
+  --r-sm:      10px;
+  --r-xs:      6px;
+  --gold: linear-gradient(135deg,#E8C14A,#F5D876,#C9A532);
+}
+
+[data-theme="light"] {
+  --bg:        #F5F3FF;
+  --bg2:       #FFFFFF;
+  --bg3:       #EEECf8;
+  --bg4:       #E4E1F5;
+  --surface:   #D8D4EF;
+  --accent:    #7B5EA7;
+  --accent2:   #9B7EC8;
+  --accent-bg: rgba(123,94,167,0.10);
+  --accent-bg2:rgba(123,94,167,0.05);
+  --teal:      #2E8B84;
+  --teal-bg:   rgba(46,139,132,0.10);
+  --rose:      #D94F4F;
+  --rose-bg:   rgba(217,79,79,0.10);
+  --amber:     #A07820;
+  --amber-bg:  rgba(160,120,32,0.10);
+  --text:      #1A1630;
+  --text2:     #5C5580;
+  --text3:     #9B96B5;
+  --border:    rgba(26,22,48,0.08);
+  --border2:   rgba(26,22,48,0.13);
+  --shadow-sm: 0 2px 8px rgba(26,22,48,0.06);
+  --shadow:    0 6px 24px rgba(26,22,48,0.10);
+  --shadow-lg: 0 16px 48px rgba(26,22,48,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  transition: background 0.4s, color 0.4s;
+}
+
+.app {
+  width: 100%;
+  max-width: 680px;
+  min-height: 100vh;
+  background: var(--bg2);
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+.header {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg2);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+
+/* ── LOGO ── */
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--accent-bg);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.logo-icon svg { width: 22px; height: 22px; }
+.logo:hover .logo-icon { transform: rotate(-6deg) scale(1.08); }
+
+.logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.logo-name span { color: var(--accent); }
+.logo-tagline {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.header-right { display: flex; align-items: center; gap: 8px; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 16px;
+  transition: all 0.2s;
+  position: relative;
+}
+.icon-btn:hover { background: var(--accent-bg); color: var(--accent); border-color: rgba(232,193,74,0.3); }
+
+.user-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px 6px 8px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.user-chip .av {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: var(--accent);
+}
+.user-chip.logged { background: var(--accent-bg); border-color: rgba(232,193,74,0.25); color: var(--accent); }
+
+.notif-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--rose);
+  position: absolute; top: 6px; right: 6px;
+  display: none;
+}
+.notif-dot.show { display: block; }
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 10px;
+  gap: 2px;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav button {
+  background: none; border: none;
+  color: var(--text3);
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 11px 11px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  position: relative;
+  bottom: -1px;
+  display: flex; align-items: center; gap: 5px;
+}
+.nav button i { font-size: 14px; }
+.nav button:hover:not(.active) { color: var(--text2); }
+.nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── CONTENT ── */
+.content { padding: 18px 16px; flex: 1; }
+.screen { display: none; }
+.screen.active { display: block; animation: slideUp 0.25s ease; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow); }
+
+.card-head {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+.card-head i { font-size: 16px; color: var(--accent); }
+
+/* ── HERO BANNER ── */
+.hero {
+  background: linear-gradient(135deg, #1A1630 0%, #0D1525 100%);
+  border: 1px solid rgba(232,193,74,0.15);
+  border-radius: var(--r);
+  padding: 22px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '🎬';
+  position: absolute;
+  top: 16px; right: 20px;
+  font-size: 64px;
+  opacity: 0.12;
+  filter: grayscale(1);
+  line-height: 1;
+}
+.hero-icon { font-size: 32px; margin-bottom: 10px; display: block; }
+.hero h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.hero p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ── MOVIE PICKER ── */
+.movies-section { margin-bottom: 14px; }
+.movies-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: var(--text); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 7px;
+}
+.movies-title i { color: var(--accent); font-size: 16px; }
+
+.movies-scroll {
+  display: flex; gap: 10px;
+  overflow-x: auto; scrollbar-width: none;
+  padding-bottom: 6px;
+}
+.movies-scroll::-webkit-scrollbar { display: none; }
+
+.movie-card {
+  flex-shrink: 0;
+  width: 110px;
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r-sm);
+  background: var(--bg3);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  overflow: hidden;
+  position: relative;
+}
+.movie-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.4); border-color: rgba(232,193,74,0.3); }
+.movie-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(232,193,74,0.3); background: var(--accent-bg); }
+.movie-card.selected .movie-poster-inner { opacity: 0.85; }
+
+.movie-poster {
+  height: 80px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px;
+  position: relative;
+  overflow: hidden;
+}
+.movie-rating-badge {
+  position: absolute; top: 5px; right: 5px;
+  background: rgba(0,0,0,0.65);
+  border-radius: 6px; padding: 2px 5px;
+  font-size: 9px; font-weight: 700; color: var(--accent);
+  display: flex; align-items: center; gap: 2px;
+}
+.movie-info { padding: 7px 8px; }
+.movie-name { font-size: 10px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+.movie-meta { font-size: 9px; color: var(--text3); display: flex; gap: 4px; align-items: center; }
+.movie-genre { 
+  background: var(--accent-bg); color: var(--accent);
+  border-radius: 4px; padding: 1px 4px;
+  font-size: 8px; font-weight: 700; letter-spacing: 0.04em;
+}
+.movie-selected-banner {
+  background: var(--accent);
+  color: #0D0F1A;
+  font-size: 10px; font-weight: 700;
+  text-align: center; padding: 5px;
+  letter-spacing: 0.04em;
+  display: none;
+}
+.movie-card.selected .movie-selected-banner { display: block; }
+
+/* ── SELECTED MOVIE DETAIL ── */
+.selected-movie-detail {
+  background: var(--bg3);
+  border: 1.5px solid rgba(232,193,74,0.2);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  display: none;
+  align-items: center; gap: 14px;
+  margin-top: 10px;
+  animation: slideUp 0.2s ease;
+}
+.selected-movie-detail.show { display: flex; }
+.smd-emoji { font-size: 28px; flex-shrink: 0; }
+.smd-info { flex: 1; }
+.smd-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.smd-meta { font-size: 11px; color: var(--text3); }
+.smd-stars { color: var(--accent); font-size: 11px; margin-top: 2px; }
+
+/* ── FIELDS ── */
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 5px;
+}
+.field input, .field select {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r-sm);
+  background: var(--bg3);
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s;
+}
+.field input::placeholder { color: var(--text3); font-weight: 400; }
+.field input:focus {
+  border-color: var(--accent);
+  background: var(--bg2);
+  box-shadow: 0 0 0 4px rgba(232,193,74,0.08);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 11px 20px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text2);
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); color: var(--text); border-color: var(--border2); background: var(--bg4); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #0D0F1A;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent2); border-color: var(--accent2); box-shadow: 0 6px 20px rgba(232,193,74,0.35); color: #0D0F1A; }
+
+.btn-teal {
+  background: var(--teal);
+  color: #0D0F1A;
+  border-color: var(--teal);
+}
+.btn-teal:hover { background: #6EDDD6; border-color: #6EDDD6; box-shadow: 0 6px 20px rgba(78,205,196,0.3); color: #0D0F1A; }
+
+.btn-danger { background: var(--rose-bg); color: var(--rose); border-color: rgba(255,107,107,0.2); }
+.btn-danger:hover { background: rgba(255,107,107,0.2); color: var(--rose); }
+
+.btn-full { width: 100%; }
+.btn-sm { padding: 7px 14px; font-size: 11px; }
+.btn-lg { padding: 14px 28px; font-size: 14px; border-radius: var(--r); }
+
+/* ── TWO COL ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.col-head {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* ── MESSAGES ── */
+.msg {
+  padding: 11px 14px; border-radius: var(--r-sm);
+  font-size: 12px; font-weight: 500;
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 8px;
+  animation: slideUp 0.2s ease;
+}
+.msg-ok  { background: var(--teal-bg);  color: var(--teal);  border: 1px solid rgba(78,205,196,0.2); }
+.msg-err { background: var(--rose-bg);  color: var(--rose);  border: 1px solid rgba(255,107,107,0.2); }
+.msg-info{ background: var(--accent-bg);color: var(--accent); border: 1px solid rgba(232,193,74,0.2); }
+
+.alert-pill {
+  background: rgba(232,193,74,0.08);
+  border: 1px solid rgba(232,193,74,0.2);
+  color: var(--accent);
+  border-radius: var(--r-sm);
+  padding: 10px 14px; font-size: 12px; font-weight: 500;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ── TOAST ── */
+#toast-container {
+  position: fixed; bottom: 24px; right: 20px;
+  z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 18px; border-radius: 14px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  color: var(--text);
+  background: var(--bg2); border: 1px solid var(--border2);
+  box-shadow: var(--shadow-lg);
+  min-width: 220px; max-width: 300px;
+  animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  pointer-events: all;
+}
+.toast.hide { animation: toastOut 0.25s ease forwards; }
+.toast-ok i  { color: var(--teal); }
+.toast-err i { color: var(--rose); }
+.toast-info i{ color: var(--accent); }
+@keyframes toastIn  { from { opacity:0; transform:translateX(30px) scale(0.9); } to { opacity:1; transform:translateX(0) scale(1); } }
+@keyframes toastOut { from { opacity:1; transform:translateX(0); }             to { opacity:0; transform:translateX(30px); } }
+
+/* ── SEATS ── */
+.seats-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+}
+.price-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--accent-bg); border: 1px solid rgba(232,193,74,0.2);
+  border-radius: 20px; padding: 5px 13px;
+  font-size: 12px; font-weight: 700; color: var(--accent);
+}
+
+.seat-filters { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 5px 13px; border-radius: 20px;
+  border: 1.5px solid var(--border2);
+  background: var(--bg3); color: var(--text3);
+  font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-btn:hover { color: var(--text2); }
+.filter-btn.active { background: var(--accent-bg); border-color: rgba(232,193,74,0.3); color: var(--accent); }
+
+.legend { display: flex; gap: 16px; font-size: 11px; color: var(--text3); margin-bottom: 16px; flex-wrap: wrap; }
+.legend span { display: flex; align-items: center; gap: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 4px; display: inline-block; }
+
+/* Stage */
+.stage-wrap { text-align: center; margin-bottom: 16px; }
+.screen-bar {
+  width: 65%; height: 6px; margin: 0 auto 6px;
+  background: linear-gradient(90deg, transparent 0%, rgba(232,193,74,0.2) 20%, rgba(232,193,74,0.6) 50%, rgba(232,193,74,0.2) 80%, transparent 100%);
+  border-radius: 3px;
+  box-shadow: 0 0 16px rgba(232,193,74,0.3);
+}
+.stage-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text3); font-weight: 700; }
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.seat {
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border2);
+  padding: 10px 4px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 11px; font-weight: 600;
+  background: var(--bg3);
+  color: var(--text3);
+  transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+  user-select: none;
+}
+.seat i { display: block; font-size: 18px; margin-bottom: 3px; }
+.seat:not(.booked):not(.selected):hover {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--accent-bg);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(232,193,74,0.2);
+}
+.seat.booked {
+  background: var(--bg4); border-color: var(--border);
+  color: var(--text3); cursor: not-allowed; opacity: 0.35;
+}
+.seat.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0D0F1A;
+  box-shadow: 0 4px 16px rgba(232,193,74,0.4);
+  transform: translateY(-2px);
+}
+.seat.selected i { color: #0D0F1A; }
+.seat.hidden { display: none; }
+
+/* multi-select count badge on seat */
+.seat .seat-num { font-size: 10px; }
+
+/* ── MULTI-SELECT BAR ── */
+.multi-sel-bar {
+  background: var(--accent-bg);
+  border: 1.5px solid rgba(232,193,74,0.22);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  font-size: 13px; font-weight: 500;
+  margin-bottom: 14px;
+  display: none;
+  align-items: center; gap: 10px;
+  animation: slideUp 0.2s ease;
+  flex-wrap: wrap;
+}
+.multi-sel-bar.show { display: flex; }
+.multi-sel-bar strong { color: var(--accent); }
+.multi-sel-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+.sel-chip {
+  background: var(--accent); color: #0D0F1A;
+  border-radius: 6px; padding: 2px 8px;
+  font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.sel-chip button {
+  background: none; border: none; cursor: pointer;
+  color: #0D0F1A; font-size: 12px; padding: 0; line-height: 1;
+  opacity: 0.7;
+}
+.sel-chip button:hover { opacity: 1; }
+
+.seat-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── SEARCH ── */
+.search-wrap { position: relative; margin-bottom: 14px; }
+.search-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 14px; }
+.search-wrap input {
+  width: 100%; padding: 10px 14px 10px 38px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+  border: 1.5px solid var(--border2); border-radius: 20px;
+  background: var(--bg3); color: var(--text);
+  outline: none; transition: all 0.2s;
+}
+.search-wrap input:focus { border-color: var(--accent); background: var(--bg2); box-shadow: 0 0 0 3px rgba(232,193,74,0.08); }
+.search-wrap input::placeholder { color: var(--text3); }
+
+/* ── PROFILE ── */
+.profile-hero { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.profile-avatar {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--accent-bg), var(--teal-bg));
+  border: 2px solid rgba(232,193,74,0.18);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 26px;
+}
+.profile-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 3px; }
+.profile-meta { font-size: 12px; color: var(--text3); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+
+/* ── PAYMENT STEPS ── */
+.steps-row { display: flex; gap: 0; margin-bottom: 20px; }
+.step {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text3);
+  position: relative;
+}
+.step::after {
+  content: ''; position: absolute; top: 14px; left: 50%; right: -50%; height: 1.5px;
+  background: var(--border2);
+}
+.step:last-child::after { display: none; }
+.step-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg4); border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--text3); z-index: 1; transition: all 0.3s;
+}
+.step.done .step-dot { background: var(--teal-bg); border-color: rgba(78,205,196,0.4); color: var(--teal); }
+.step.active .step-dot { background: var(--accent-bg); border-color: rgba(232,193,74,0.4); color: var(--accent); box-shadow: 0 0 0 4px rgba(232,193,74,0.1); }
+
+/* ── RECEIPT ── */
+.receipt {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--r-sm); overflow: hidden; margin-bottom: 18px;
+}
+.receipt-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 16px; font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.receipt-row:last-child { border-bottom: none; font-weight: 700; background: var(--accent-bg2); }
+.receipt-label { color: var(--text3); font-size: 12px; font-weight: 500; }
+.receipt-val { color: var(--text); font-weight: 500; }
+.receipt-total { color: var(--accent); font-size: 15px; }
+
+/* ── PAY TIMER ── */
+.pay-timer {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 500; color: var(--text2);
+  margin-bottom: 14px; padding: 9px 14px;
+  background: var(--bg3); border: 1.5px solid var(--border2); border-radius: var(--r-sm);
+}
+.pay-timer i { color: var(--accent); }
+.pay-timer-val { color: var(--text); font-weight: 700; margin-left: auto; }
+.pay-timer-val.urgent { color: var(--rose); }
+
+/* ── CARD VISUAL ── */
+.card-visual {
+  background: linear-gradient(135deg, #1A0F2E 0%, #0D1A2E 60%, #0A1520 100%);
+  border-radius: var(--r); padding: 22px; margin-bottom: 16px;
+  position: relative; overflow: hidden; min-height: 110px;
+  border: 1px solid rgba(232,193,74,0.1);
+}
+.card-visual::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(232,193,74,0.07);
+}
+.card-visual::after {
+  content: ''; position: absolute; bottom: -30px; left: 20px;
+  width: 90px; height: 90px; border-radius: 50%;
+  background: rgba(78,205,196,0.06);
+}
+.card-chip { width: 30px; height: 22px; background: linear-gradient(135deg, #d4af60,#f0d98a); border-radius: 4px; margin-bottom: 14px; }
+.card-vis-num { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 18px; letter-spacing: 0.12em; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+.card-vis-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.card-vis-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 2px; }
+.card-vis-val { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 500; }
+
+/* ── STATS ── */
+.stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 18px; }
+.stat-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 16px 12px; text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+
+.progress-wrap { margin-top: 2px; }
+.progress-label-row { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--text3); margin-bottom: 8px; }
+.progress-track { background: var(--bg4); border-radius: 20px; height: 8px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: 20px; transition: width 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+
+.revenue-block { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
+.revenue-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+.revenue-amount { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 700; color: var(--accent); }
+
+/* ── BOOKINGS ── */
+.booking-list { display: flex; flex-direction: column; gap: 8px; }
+.booking-item {
+  background: var(--bg3); border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  padding: 14px 16px; transition: all 0.2s;
+}
+.booking-item:hover { border-color: rgba(232,193,74,0.25); box-shadow: var(--shadow-sm); transform: translateX(2px); }
+.booking-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.booking-seat { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.booking-seat i { color: var(--accent); }
+.booking-price { color: var(--accent); font-weight: 700; font-size: 13px; }
+.booking-date { font-size: 11px; color: var(--text3); font-weight: 500; }
+.booking-item-bottom { display: flex; justify-content: space-between; align-items: center; }
+
+/* ── QR ── */
+.qr-wrap {
+  margin-top: 12px; display: flex; align-items: center; gap: 14px;
+  padding: 14px; background: var(--bg2); border-radius: var(--r-sm);
+  border: 1px solid var(--border); animation: slideUp 0.2s ease;
+}
+.qr-svg-box { flex-shrink: 0; background: white; padding: 7px; border-radius: 8px; }
+.qr-info { font-size: 11px; color: var(--text3); line-height: 1.6; }
+.qr-info strong { display: block; color: var(--teal); font-size: 12px; margin-bottom: 3px; }
+
+/* ── RANGE ── */
+.range-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.range-row label { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+input[type=range] { flex: 1; -webkit-appearance: none; height: 5px; background: var(--surface); border-radius: 3px; outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 0 0 4px rgba(232,193,74,0.15); }
+.range-val { font-size: 15px; font-weight: 700; color: var(--accent); min-width: 28px; text-align: right; }
+
+/* ── ADMIN USER LIST ── */
+.user-item {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r-sm);
+  padding: 10px 16px; display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 12px; font-size: 12px; margin-bottom: 6px;
+}
+.user-item i { color: var(--accent); }
+.user-name { font-weight: 600; color: var(--text); }
+.user-contact { color: var(--text3); font-size: 11px; text-align: right; }
+
+/* ── EMPTY ── */
+.empty { text-align: center; padding: 36px 16px; color: var(--text3); font-size: 13px; }
+.empty i { font-size: 36px; display: block; margin-bottom: 10px; opacity: 0.25; }
+
+/* ── CONFETTI ── */
+#confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99999; }
+
+/* ── BADGES ── */
+.seat-count-row { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 16px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--bg4); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 11px; font-weight: 700; color: var(--text2);
+}
+.badge.free  { background: var(--teal-bg);   border-color: rgba(78,205,196,0.2);  color: var(--teal); }
+.badge.taken { background: var(--rose-bg);   border-color: rgba(255,107,107,0.2); color: var(--rose); }
+.badge.sel   { background: var(--accent-bg); border-color: rgba(232,193,74,0.2);  color: var(--accent); }
+
+/* ── MOOD ── */
+.mood-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.mood-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 10px 14px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border2); background: var(--bg3);
+  cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+.mood-btn span { font-size: 20px; }
+.mood-btn small { font-size: 10px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+.mood-btn:hover, .mood-btn.active { border-color: var(--accent); background: var(--accent-bg); }
+.mood-btn.active small { color: var(--accent); }
+
+/* ── MINI STATS ── */
+.mini-stats { display: flex; gap: 8px; margin-bottom: 16px; }
+.mini-stat { flex: 1; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 10px; text-align: center; }
+.mini-stat .val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; }
+.mini-stat .lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text3); margin-top: 2px; }
+
+/* ── ACTIVITY FEED ── */
+.feed-item { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.feed-item:last-child { border-bottom: none; }
+.feed-dot { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; margin-top: 1px; }
+.feed-dot.ok   { background: var(--teal-bg);   color: var(--teal); }
+.feed-dot.info { background: var(--accent-bg); color: var(--accent); }
+.feed-dot.warn { background: var(--amber-bg);  color: var(--amber); }
+.feed-body { flex: 1; }
+.feed-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.feed-time  { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* ── PROMO ── */
+.promo-row { display: flex; gap: 8px; margin-top: 8px; }
+.promo-row input {
+  flex: 1; padding: 10px 14px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1.5px solid var(--border2); border-radius: var(--r-sm);
+  background: var(--bg3); color: var(--text); outline: none; transition: all 0.2s;
+}
+.promo-row input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(78,205,196,0.1); }
+.promo-row input::placeholder { text-transform: none; font-weight: 400; color: var(--text3); }
+.promo-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--teal-bg); border: 1px solid rgba(78,205,196,0.2);
+  color: var(--teal); border-radius: 20px; padding: 4px 10px;
+  font-size: 11px; font-weight: 700; margin-top: 6px;
+}
+
+/* ── WISHLIST BTN ── */
+.wish-btn {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1.5px solid var(--border2); background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; color: var(--text3); transition: all 0.2s;
+}
+.wish-btn:hover, .wish-btn.wished { border-color: rgba(255,107,107,0.35); color: var(--rose); background: var(--rose-bg); }
+
+/* ── TRAILER BUTTON ── */
+.trailer-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--rose-bg); border: 1px solid rgba(255,107,107,0.2);
+  color: var(--rose); border-radius: 8px; padding: 5px 11px;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+.trailer-btn:hover { background: rgba(255,107,107,0.2); transform: scale(1.03); }
+
+/* ── SHOWTIMES ── */
+.showtime-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.showtime-btn {
+  padding: 5px 12px; border-radius: 8px;
+  border: 1.5px solid var(--border2);
+  background: var(--bg3); color: var(--text2);
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.showtime-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+.showtime-btn.active { background: var(--accent); color: #0D0F1A; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div id="toast-container"></div>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <!-- Film reel SVG logo -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="#E8C14A" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="3" fill="#E8C14A"/>
+          <circle cx="12" cy="5" r="1.5" fill="#E8C14A"/>
+          <circle cx="12" cy="19" r="1.5" fill="#E8C14A"/>
+          <circle cx="5" cy="12" r="1.5" fill="#E8C14A"/>
+          <circle cx="19" cy="12" r="1.5" fill="#E8C14A"/>
+          <circle cx="7.05" cy="7.05" r="1.5" fill="#E8C14A"/>
+          <circle cx="16.95" cy="16.95" r="1.5" fill="#E8C14A"/>
+          <circle cx="7.05" cy="16.95" r="1.5" fill="#E8C14A"/>
+          <circle cx="16.95" cy="7.05" r="1.5" fill="#E8C14A"/>
+        </svg>
+      </div>
+      <div class="logo-wordmark">
+        <div class="logo-name">Cine<span>Max</span></div>
+        <div class="logo-tagline">Кино билеттері</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="icon-btn" onclick="toggleTheme()" title="Тема">
+        <i id="theme-icon" class="ti ti-sun"></i>
+      </div>
+      <div class="user-chip" id="user-chip" onclick="showScreen('home')">
+        <div class="av"><i class="ti ti-user" style="font-size:12px;"></i></div>
+        <span id="chip-text">Кіру</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav">
+    <button class="active" onclick="showScreen('home')"><i class="ti ti-home"></i>Басты</button>
+    <button onclick="showScreen('movies')"><i class="ti ti-movie"></i>Фильмдер</button>
+    <button onclick="showScreen('book')"><i class="ti ti-armchair"></i>Орындар</button>
+    <button onclick="showScreen('payment')"><i class="ti ti-credit-card"></i>Төлем</button>
+    <button onclick="showScreen('mybookings')"><i class="ti ti-ticket"></i>Броньдарым</button>
+    <button onclick="showScreen('stats')"><i class="ti ti-chart-pie"></i>Стат</button>
+    <button onclick="showScreen('admin')"><i class="ti ti-shield"></i>Admin</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+
+      <div class="hero" id="home-hero-guest">
+        <i class="hero-icon">🎬</i>
+        <h2>CineMax-қа қош келдіңіз!</h2>
+        <p>Ең үздік фильмдерге билет брондаңыз. Тіркеліп, орыныңызды алдын ала қамтамасыз етіңіз.</p>
+      </div>
+
+      <div class="mini-stats" id="home-mini-stats">
+        <div class="mini-stat">
+          <div class="val" id="ms-free" style="color:var(--teal)">—</div>
+          <div class="lbl">Бос орын</div>
+        </div>
+        <div class="mini-stat">
+          <div class="val" id="ms-taken" style="color:var(--rose)">—</div>
+          <div class="lbl">Брондалған</div>
+        </div>
+        <div class="mini-stat">
+          <div class="val" id="ms-price" style="color:var(--accent)">—</div>
+          <div class="lbl">Баға ₸</div>
+        </div>
+      </div>
+
+      <!-- Auth card -->
+      <div class="card" id="auth-card">
+        <div class="card-head"><i class="ti ti-door-enter"></i>Жүйеге кіру</div>
+        <div class="two-col">
+          <div>
+            <div class="col-head">Жаңа тіркелу</div>
+            <div class="field"><label>Логин</label><input id="reg-user" placeholder="логин" /></div>
+            <div class="field"><label>Email</label><input id="reg-email" type="email" placeholder="email@mail.com" /></div>
+            <div class="field"><label>Телефон</label><input id="reg-phone" placeholder="+7 700 000 0000" /></div>
+            <div class="field"><label>Пароль</label><input id="reg-pass" type="password" placeholder="••••••" /></div>
+            <button class="btn btn-full" onclick="register()"><i class="ti ti-user-plus"></i>Тіркелу</button>
+          </div>
+          <div>
+            <div class="col-head">Кіру</div>
+            <div class="field"><label>Логин</label><input id="login-user" placeholder="логин" /></div>
+            <div class="field"><label>Пароль</label><input id="login-pass" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter')login()" /></div>
+            <button class="btn btn-primary btn-full" onclick="login()" style="margin-top:10px;"><i class="ti ti-login"></i>Кіру</button>
+          </div>
+        </div>
+        <div id="auth-msg"></div>
+      </div>
+
+      <!-- Welcome card -->
+      <div class="card" id="welcome-card" style="display:none;">
+        <div class="card-head"><i class="ti ti-user-circle"></i>Профиль</div>
+        <div class="profile-hero">
+          <div class="profile-avatar"><i class="ti ti-user"></i></div>
+          <div>
+            <div class="profile-name" id="welcome-name"></div>
+            <div class="profile-meta"><i class="ti ti-mail" style="font-size:11px;"></i><span id="welcome-email"></span></div>
+            <div class="profile-meta"><i class="ti ti-phone" style="font-size:11px;"></i><span id="welcome-phone"></span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="showScreen('movies')"><i class="ti ti-movie"></i>Фильм таңдау</button>
+          <button class="btn btn-danger" onclick="logout()"><i class="ti ti-logout"></i>Шығу</button>
+        </div>
+      </div>
+
+      <!-- Mood selector -->
+      <div class="card" id="mood-card" style="display:none;">
+        <div class="card-head"><i class="ti ti-mood-happy"></i>Бүгін не қарайсыз?</div>
+        <div class="mood-row">
+          <div class="mood-btn" onclick="pickMood(this,'😄')"><span>😄</span><small>Комедия</small></div>
+          <div class="mood-btn" onclick="pickMood(this,'😱')"><span>😱</span><small>Үрей</small></div>
+          <div class="mood-btn" onclick="pickMood(this,'💥')"><span>💥</span><small>Боевик</small></div>
+          <div class="mood-btn" onclick="pickMood(this,'❤️')"><span>❤️</span><small>Мелодрама</small></div>
+          <div class="mood-btn" onclick="pickMood(this,'🚀')"><span>🚀</span><small>Фантастика</small></div>
+        </div>
+        <div id="mood-msg" style="font-size:12px;color:var(--text3);"></div>
+      </div>
+
+      <!-- Activity feed -->
+      <div class="card" id="activity-card">
+        <div class="card-head"><i class="ti ti-bell"></i>Соңғы белсенділік</div>
+        <div id="activity-feed">
+          <div class="feed-item">
+            <div class="feed-dot info"><i class="ti ti-info-circle"></i></div>
+            <div class="feed-body">
+              <div class="feed-title">CineMax іске қосылды 🎬</div>
+              <div class="feed-time">Жаңа ғана</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MOVIES SCREEN -->
+    <div class="screen" id="screen-movies">
+
+      <div class="card">
+        <div class="card-head"><i class="ti ti-movie"></i>Фильм таңдаңыз</div>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:14px;">Фильмді таңдап, содан кейін орын брондауға өтіңіз.</p>
+
+        <!-- Genre filter -->
+        <div class="seat-filters" id="genre-filters">
+          <button class="filter-btn active" onclick="setGenreFilter('all',this)">Барлығы</button>
+          <button class="filter-btn" onclick="setGenreFilter('action',this)">Боевик</button>
+          <button class="filter-btn" onclick="setGenreFilter('scifi',this)">Фантастика</button>
+          <button class="filter-btn" onclick="setGenreFilter('drama',this)">Драма</button>
+          <button class="filter-btn" onclick="setGenreFilter('comedy',this)">Комедия</button>
+          <button class="filter-btn" onclick="setGenreFilter('horror',this)">Үрей</button>
+        </div>
+
+        <div id="movies-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
+
+        <!-- Selected movie detail -->
+        <div class="selected-movie-detail" id="smd">
+          <div class="smd-emoji" id="smd-emoji">🎬</div>
+          <div class="smd-info">
+            <div class="smd-title" id="smd-title">—</div>
+            <div class="smd-meta" id="smd-meta">—</div>
+            <div class="smd-stars" id="smd-stars">—</div>
+          </div>
+          <button class="trailer-btn" onclick="openTrailer()"><i class="ti ti-player-play"></i>Трейлер</button>
+        </div>
+
+        <div style="margin-top:14px;" id="showtime-section" style="display:none;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;">Сеанс уақыты</div>
+          <div class="showtime-row" id="showtime-row"></div>
+        </div>
+
+        <div style="margin-top:14px;display:none;" id="movie-book-btn-wrap">
+          <button class="btn btn-primary btn-full" onclick="showScreen('book')"><i class="ti ti-armchair"></i>Орын таңдауға өту</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOOK -->
+    <div class="screen" id="screen-book">
+      <div id="book-noauth" class="alert-pill" style="display:none;">
+        <i class="ti ti-alert-circle"></i>Брондау үшін алдымен кіріңіз.
+      </div>
+      <div id="book-nomovie" class="alert-pill" style="display:none;">
+        <i class="ti ti-movie"></i>Алдымен фильм таңдаңыз. <button class="btn btn-sm" onclick="showScreen('movies')" style="margin-left:8px;padding:3px 10px;"><i class="ti ti-movie"></i>Фильмдер</button>
+      </div>
+
+      <div class="card">
+        <div class="seats-toolbar">
+          <div class="card-head" style="margin-bottom:0;"><i class="ti ti-layout-grid"></i>Орын таңдаңыз</div>
+          <div class="price-pill"><i class="ti ti-currency-tenge"></i><span id="price-display">1 500</span> / орын</div>
+        </div>
+
+        <!-- Selected movie pill -->
+        <div id="book-movie-pill" style="display:none;background:var(--accent-bg);border:1px solid rgba(232,193,74,0.2);border-radius:var(--r-sm);padding:8px 12px;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:12px;display:none;align-items:center;gap:8px;">
+          <i class="ti ti-movie"></i>
+          <span id="book-movie-name">—</span>
+          <span style="color:var(--text3);font-size:10px;" id="book-showtime-pill">—</span>
+        </div>
+
+        <!-- Live badges -->
+        <div class="seat-count-row" id="seat-badges">
+          <span class="badge free" id="badge-free"><i class="ti ti-circle-check" style="font-size:11px;"></i>— бос</span>
+          <span class="badge taken" id="badge-taken"><i class="ti ti-circle-x" style="font-size:11px;"></i>— брондалған</span>
+          <span class="badge sel" id="badge-sel" style="display:none;"><i class="ti ti-check" style="font-size:11px;"></i>0 таңдалған</span>
+        </div>
+
+        <!-- Search -->
+        <div class="search-wrap">
+          <i class="ti ti-search"></i>
+          <input type="number" placeholder="Орын нөмірін іздеу..." id="seat-search" oninput="filterSeat(this.value)" min="1" />
+        </div>
+
+        <!-- Filters -->
+        <div class="seat-filters">
+          <button class="filter-btn active" onclick="setSeatFilter('all',this)">Барлығы</button>
+          <button class="filter-btn" onclick="setSeatFilter('free',this)">Бос ғана</button>
+          <button class="filter-btn" onclick="setSeatFilter('booked',this)">Брондалған</button>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="screen-bar"></div>
+          <div class="stage-label">🎬 Экран</div>
+        </div>
+
+        <div class="legend">
+          <span><span class="dot" style="background:var(--bg4);border:1.5px solid var(--border2)"></span>Бос</span>
+          <span><span class="dot" style="background:var(--bg4);opacity:0.4;border:1px solid var(--border)"></span>Брондалған</span>
+          <span><span class="dot" style="background:var(--accent);border:1.5px solid var(--accent)"></span>Таңдалған</span>
+        </div>
+
+        <div class="seats-grid" id="seats-grid"></div>
+
+        <!-- Multi-select bar -->
+        <div class="multi-sel-bar" id="multi-sel-bar">
+          <i class="ti ti-armchair" style="color:var(--accent);flex-shrink:0;"></i>
+          <div class="multi-sel-chips" id="multi-sel-chips"></div>
+          <strong id="multi-sel-total">—</strong>
+        </div>
+
+        <div class="seat-actions">
+          <button class="btn btn-primary" onclick="goPayment()" id="btn-book" style="display:none;"><i class="ti ti-credit-card"></i>Төлемге өту</button>
+          <button class="btn btn-danger" onclick="cancelSelected()" id="btn-cancel" style="display:none;"><i class="ti ti-x"></i>Болдырмау</button>
+        </div>
+        <div id="book-msg"></div>
+      </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="screen" id="screen-payment">
+      <div class="card">
+        <div class="card-head"><i class="ti ti-credit-card"></i>Төлем</div>
+
+        <div class="steps-row">
+          <div class="step done">
+            <div class="step-dot"><i class="ti ti-movie"></i></div>
+            <span>Фильм</span>
+          </div>
+          <div class="step done">
+            <div class="step-dot"><i class="ti ti-armchair"></i></div>
+            <span>Орын</span>
+          </div>
+          <div class="step active">
+            <div class="step-dot"><i class="ti ti-credit-card"></i></div>
+            <span>Төлем</span>
+          </div>
+          <div class="step">
+            <div class="step-dot"><i class="ti ti-circle-check"></i></div>
+            <span>Дайын</span>
+          </div>
+        </div>
+
+        <div id="pay-nosel" class="alert-pill"><i class="ti ti-alert-circle"></i>Алдымен орын таңдаңыз.</div>
+        <div id="pay-form" style="display:none;">
+
+          <div class="pay-timer">
+            <i class="ti ti-clock"></i>
+            <span>Орын брондалған уақыт:</span>
+            <span class="pay-timer-val" id="pay-timer-val">10:00</span>
+          </div>
+
+          <div class="receipt">
+            <div class="receipt-row">
+              <span class="receipt-label">Фильм</span>
+              <span class="receipt-val" id="pay-movie">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Орын нөмірлері</span>
+              <span class="receipt-val" id="pay-seat">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Сеанс</span>
+              <span class="receipt-val" id="pay-showtime">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Пайдаланушы</span>
+              <span class="receipt-val" id="pay-user">—</span>
+            </div>
+            <div class="receipt-row" id="promo-receipt-row" style="display:none;">
+              <span class="receipt-label">Жеңілдік</span>
+              <span class="receipt-val" id="promo-discount-val" style="color:var(--teal);">—</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Жалпы сомасы</span>
+              <span class="receipt-total" id="pay-total">—</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;">Промокод</div>
+            <div class="promo-row">
+              <input id="promo-input" placeholder="Промокод енгізіңіз..." />
+              <button class="btn btn-sm btn-teal" onclick="applyPromo()"><i class="ti ti-tag"></i>Қолдану</button>
+            </div>
+            <div id="promo-msg"></div>
+          </div>
+
+          <div class="card-visual">
+            <div class="card-chip"></div>
+            <div class="card-vis-num" id="cv-num">•••• •••• •••• ••••</div>
+            <div class="card-vis-bottom">
+              <div>
+                <div class="card-vis-label">Мерзімі</div>
+                <div class="card-vis-val" id="cv-exp">MM/YY</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="card-vis-label">Ұстаушы</div>
+                <div class="card-vis-val" id="cv-user">——</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="saved-cards-row" style="display:none;margin-bottom:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">Сақталған карта</div>
+            <div id="saved-cards-list" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="field"><label>Карта нөмірі</label><input id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this);updateCardVisual()" /></div>
+          <div class="two-col">
+            <div class="field"><label>Мерзімі</label><input id="card-exp" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this);updateCardVisual()" /></div>
+            <div class="field"><label>CVV</label><input id="card-cvv" placeholder="•••" maxlength="3" type="password" /></div>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;margin-bottom:14px;">
+            <input type="checkbox" id="save-card-cb" style="accent-color:var(--accent);width:15px;height:15px;" />
+            Картаны сақтау
+          </label>
+
+          <button class="btn btn-primary btn-full btn-lg" onclick="processPayment()">
+            <i class="ti ti-lock"></i>Қауіпсіз төлеу
+          </button>
+        </div>
+        <div id="pay-msg"></div>
+      </div>
+    </div>
+
+    <!-- MY BOOKINGS -->
+    <div class="screen" id="screen-mybookings">
+      <div class="card">
+        <div class="card-head"><i class="ti ti-ticket"></i>Менің броньдарым</div>
+        <div id="my-bookings-list"></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="screen" id="screen-stats">
+      <div class="card">
+        <div class="card-head"><i class="ti ti-chart-pie"></i>Статистика</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-total" style="color:var(--text)">—</div>
+            <div class="stat-label">Барлық орын</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-free" style="color:var(--teal)">—</div>
+            <div class="stat-label">Бос орын</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-booked" style="color:var(--accent)">—</div>
+            <div class="stat-label">Брондалған</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label-row">
+            <span>Толу деңгейі</span>
+            <span id="progress-label">—</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="revenue-block">
+          <div class="revenue-label">Жалпы түсім</div>
+          <div class="revenue-amount" id="stat-revenue">—</div>
+        </div>
+        <div class="divider"></div>
+        <div class="card-head"><i class="ti ti-chart-bar"></i>Күнделікті белсенділік</div>
+        <div id="mini-chart" style="display:flex;align-items:flex-end;gap:4px;height:50px;margin-top:8px;"></div>
+        <div style="font-size:10px;color:var(--text3);margin-top:6px;text-align:center;">Соңғы 7 күн</div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="screen" id="screen-admin">
+      <div id="admin-login-card" class="card">
+        <div class="card-head"><i class="ti ti-shield-lock"></i>Admin кіру</div>
+        <div class="field"><label>Пароль</label><input id="admin-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')adminLogin()" /></div>
+        <button class="btn btn-primary" onclick="adminLogin()" style="margin-top:4px;"><i class="ti ti-shield-lock"></i>Кіру</button>
+        <div id="admin-msg"></div>
+      </div>
+
+      <div id="admin-panel" style="display:none;">
+        <div class="card">
+          <div class="card-head"><i class="ti ti-settings"></i>Орын санын басқару</div>
+          <div class="range-row">
+            <label>Орын саны</label>
+            <input type="range" min="4" max="50" step="1" id="seat-count-range" oninput="updateSeatCount(this.value)" />
+            <span class="range-val" id="seat-count-val">—</span>
+          </div>
+          <div class="field">
+            <label>Орын бағасы (₸)</label>
+            <input id="admin-price" type="number" min="100" step="100" placeholder="1500" oninput="updatePrice(this.value)" style="width:180px;" />
+          </div>
+          <div class="field">
+            <label>Іс-шара атауы</label>
+            <input id="admin-event-name" placeholder="Іс-шара атауы..." />
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="applySeatCount()"><i class="ti ti-check"></i>Сақтау</button>
+            <button class="btn btn-danger btn-sm" onclick="resetAllBookings()"><i class="ti ti-trash"></i>Барлығын тазалау</button>
+          </div>
+          <div id="admin-seat-msg"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><i class="ti ti-layout-grid"></i>Барлық орындар</div>
+          <div class="seats-grid" id="admin-seats-grid"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><i class="ti ti-users"></i>Тіркелген пайдаланушылар</div>
+          <div id="admin-users-list"></div>
+        </div>
+        <button class="btn btn-danger" onclick="adminLogout()" style="margin-top:4px;"><i class="ti ti-logout"></i>Шығу</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── MOVIES DATA ── */
+const MOVIES = [
+  { id:1, emoji:'🕷️', name:'Spider-Man: No Way Home', year:2021, genre:'action', rating:8.3, duration:'2ч 28м', desc:'Питер Паркер баршасынан кешірім сұрайды.' },
+  { id:2, emoji:'🌌', name:'Oppenheimer', year:2023, genre:'drama', rating:8.6, duration:'3ч 1м', desc:'Атом бомбасының жасаушысы туралы эпос.' },
+  { id:3, emoji:'🦁', name:'The Lion King', year:2019, genre:'drama', rating:6.9, duration:'1ч 58м', desc:'Мысық тектің патшасы — Симба.' },
+  { id:4, emoji:'🤖', name:'Transformers: Rise of the Beasts', year:2023, genre:'action', rating:6.0, duration:'2ч 7м', desc:'Роботтар соғысы жалғасады.' },
+  { id:5, emoji:'👻', name:'M3GAN', year:2023, genre:'horror', rating:6.3, duration:'1ч 42м', desc:'Жасанды интеллект қуыршағы.' },
+  { id:6, emoji:'🚀', name:'Guardians of the Galaxy Vol. 3', year:2023, genre:'scifi', rating:7.9, duration:'2ч 30м', desc:'Галактика сақшылары соңғы миссияда.' },
+  { id:7, emoji:'🧙', name:'Harry Potter 20th Anniversary', year:2022, genre:'drama', rating:7.7, duration:'1ч 43м', desc:'20 жылдық мерейтой жиыны.' },
+  { id:8, emoji:'🐉', name:'Avatar: The Way of Water', year:2022, genre:'scifi', rating:7.6, duration:'3ч 12м', desc:'Пандора әлемі суасты елемінде.' },
+  { id:9, emoji:'🃏', name:'Joker: Folie à Deux', year:2024, genre:'drama', rating:5.4, duration:'2ч 18м', desc:'Жокер музыкалық драмада.' },
+  { id:10, emoji:'⚡', name:'The Flash', year:2023, genre:'action', rating:6.7, duration:'2ч 24м', desc:'Флэш уақыт кеңістігін бұзады.' },
+  { id:11, emoji:'🐻', name:'Winnie-the-Pooh: Blood and Honey', year:2023, genre:'horror', rating:2.9, duration:'1ч 24м', desc:'Классикалық кейіпкерлер үрей жанрында.' },
+  { id:12, emoji:'😂', name:'The Super Mario Bros. Movie', year:2023, genre:'comedy', rating:7.1, duration:'1ч 32м', desc:'Марио экранда ойнайды!' },
+  { id:13, emoji:'🦇', name:'The Batman', year:2022, genre:'action', rating:7.8, duration:'2ч 56м', desc:'Готэмнің қараңғы кавалері.' },
+  { id:14, emoji:'🎭', name:'Everything Everywhere All at Once', year:2022, genre:'scifi', rating:7.8, duration:'2ч 19м', desc:'Мультивселен арасында пралы ана.' },
+  { id:15, emoji:'🧊', name:'Frozen III', year:2025, genre:'comedy', rating:7.4, duration:'1ч 50м', desc:'Эльза мен Анна жаңа шытырманда.' },
+  { id:16, emoji:'🏎️', name:'Fast X', year:2023, genre:'action', rating:5.8, duration:'2ч 21м', desc:'Жылдамдық және ашу — 10-шы бөлім.' },
+  { id:17, emoji:'🔮', name:'Doctor Strange in the Multiverse', year:2022, genre:'scifi', rating:6.9, duration:'2ч 6м', desc:'Мультивселен мадсаңдыры.' },
+  { id:18, emoji:'👽', name:'Cocaine Bear', year:2023, genre:'horror', rating:5.9, duration:'1ч 35м', desc:'Аю ессіз жолға түседі.' },
+  { id:19, emoji:'💀', name:'Scream VI', year:2023, genre:'horror', rating:6.5, duration:'2ч 3м', desc:'Нью-Йоркте жаңа Ghostface.' },
+  { id:20, emoji:'🤠', name:'Indiana Jones 5', year:2023, genre:'action', rating:6.5, duration:'2ч 34м', desc:'Индиана Джонс соңғы сапарда.' },
+];
+
+const SHOWTIMES = ['10:30','13:00','15:30','18:00','20:30','23:00'];
+
+/* ── DATA ── */
+let data;
+try {
+  data = JSON.parse(localStorage.getItem('cinemax_v1') || 'null');
+  if (!data || !Array.isArray(data.seats) || !Array.isArray(data.users)) throw new Error();
+} catch(e) {
+  data = { seats: Array(20).fill(null), users: [], price: 1800, bookings: [], eventName: 'CineMax', savedCards: [], activity: [] };
+}
+if (!data.savedCards) data.savedCards = [];
+if (!data.activity)   data.activity   = [];
+if (!data.eventName)  data.eventName  = 'CineMax';
+
+let currentUser    = null;
+let selectedSeats  = [];   // multi-select array
+let adminIn        = false;
+let seatFilter     = 'all';
+let payTimerInterval = null;
+let promoApplied   = false;
+let promoDiscount  = 0;
+let selectedMovie  = null;
+let selectedShowtime = null;
+let genreFilter    = 'all';
+
+function save() { localStorage.setItem('cinemax_v1', JSON.stringify(data)); }
+
+/* ── THEME ── */
+function toggleTheme() {
+  const isL = document.body.getAttribute('data-theme') === 'light';
+  document.body.setAttribute('data-theme', isL ? '' : 'light');
+  document.getElementById('theme-icon').className = isL ? 'ti ti-sun' : 'ti ti-moon';
+  localStorage.setItem('cmtheme', isL ? 'dark' : 'light');
+}
+(function() {
+  if (localStorage.getItem('cmtheme') === 'light') {
+    document.body.setAttribute('data-theme','light');
+    document.getElementById('theme-icon').className = 'ti ti-moon';
+  }
+})();
+
+/* ── TOAST ── */
+function toast(msg, type='info', dur=3200) {
+  const icons = {ok:'ti-circle-check',err:'ti-alert-circle',info:'ti-info-circle'};
+  const cont = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `<i class="ti ${icons[type]}"></i><span>${msg}</span>`;
+  cont.appendChild(el);
+  setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 300); }, dur);
+}
+
+/* ── ACTIVITY ── */
+function addActivity(title, type='info') {
+  const now = new Date();
+  const time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  data.activity.unshift({title, type, time});
+  if (data.activity.length > 10) data.activity.pop();
+  save();
+  renderActivity();
+}
+
+function renderActivity() {
+  const feed = document.getElementById('activity-feed');
+  if (!data.activity.length) {
+    feed.innerHTML = '<div class="empty"><i class="ti ti-bell-off"></i>Белсенділік жоқ</div>';
+    return;
+  }
+  feed.innerHTML = data.activity.map(a => `
+    <div class="feed-item">
+      <div class="feed-dot ${a.type}">
+        <i class="ti ${a.type==='ok'?'ti-circle-check':a.type==='warn'?'ti-alert-triangle':'ti-info-circle'}"></i>
+      </div>
+      <div class="feed-body">
+        <div class="feed-title">${a.title}</div>
+        <div class="feed-time">${a.time}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── NAV ── */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  const map = ['home','movies','book','payment','mybookings','stats','admin'];
+  const idx = map.indexOf(name);
+  if (idx >= 0) document.querySelectorAll('.nav button')[idx].classList.add('active');
+  if (name==='book')       { renderSeats(); updateHomeMiniStats(); }
+  if (name==='stats')      { renderStats(); renderMiniChart(); }
+  if (name==='admin'&&adminIn) renderAdminPanel();
+  if (name==='payment')    renderPayForm();
+  if (name==='mybookings') renderMyBookings();
+  if (name==='home')       { updateHomeMiniStats(); renderActivity(); }
+  if (name==='movies')     { renderMovies(); }
+}
+
+/* ── MOOD ── */
+const moodMessages = {
+  '😄': '😄 Комедия іздеп тұрсыз ба? Mario немесе Frozen сізге арналған!',
+  '😱': '😱 Үрей керек пе? M3GAN, Scream немесе Cocaine Bear қараңыз!',
+  '💥': '💥 Боевик? Spider-Man, Batman немесе Fast X дайын!',
+  '❤️': '❤️ Мелодрама? Oppenheimer немесе Lion King ойнап тұр.',
+  '🚀': '🚀 Фантастика? Avatar, Doctor Strange немесе Guardians тамаша!',
+};
+function pickMood(btn, emoji) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('mood-msg').textContent = moodMessages[emoji] || '';
+  toast(emoji + ' Таңдалды!', 'info', 2000);
+}
+
+/* ── HOME MINI STATS ── */
+function updateHomeMiniStats() {
+  const free  = data.seats.filter(s => !s).length;
+  const taken = data.seats.filter(s => s).length;
+  document.getElementById('ms-free').textContent  = free;
+  document.getElementById('ms-taken').textContent = taken;
+  document.getElementById('ms-price').textContent = data.price.toLocaleString();
+}
+
+/* ── AUTH ── */
+function register() {
+  const u  = document.getElementById('reg-user').value.trim();
+  const e  = document.getElementById('reg-email').value.trim();
+  const ph = document.getElementById('reg-phone').value.trim();
+  const p  = document.getElementById('reg-pass').value;
+  if (!u || !p) { toast('Логин мен парольді толтырыңыз!','err'); return; }
+  if (data.users.find(x => x.u===u)) { toast('Бұл логин бар!','err'); return; }
+  data.users.push({u,e,ph,p});
+  save();
+  addActivity(u + ' тіркелді', 'ok');
+  toast('Тіркелу сәтті! Енді кіріңіз.','ok');
+  ['reg-user','reg-email','reg-phone','reg-pass'].forEach(id => document.getElementById(id).value='');
+}
+
+function login() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  const found = data.users.find(x => x.u===u && x.p===p);
+  if (!found) { toast('Қате логин немесе пароль!','err'); return; }
+  currentUser = found;
+  document.getElementById('auth-card').style.display = 'none';
+  document.getElementById('home-hero-guest').style.display = 'none';
+  document.getElementById('welcome-card').style.display = 'block';
+  document.getElementById('mood-card').style.display = 'block';
+  document.getElementById('welcome-name').textContent  = u;
+  document.getElementById('welcome-email').textContent = found.e || '—';
+  document.getElementById('welcome-phone').textContent = found.ph || '—';
+  document.getElementById('chip-text').textContent = u;
+  document.getElementById('user-chip').classList.add('logged');
+  document.getElementById('cv-user').textContent = u.toUpperCase().slice(0,12);
+  addActivity(u + ' жүйеге кірді', 'ok');
+  toast('Қош келдіңіз, ' + u + '! 🎬','ok');
+  updateHomeMiniStats();
+  renderSavedCards();
+}
+
+function logout() {
+  currentUser = null; selectedSeats = [];
+  document.getElementById('auth-card').style.display = 'block';
+  document.getElementById('welcome-card').style.display = 'none';
+  document.getElementById('mood-card').style.display = 'none';
+  document.getElementById('home-hero-guest').style.display = 'block';
+  document.getElementById('chip-text').textContent = 'Кіру';
+  document.getElementById('user-chip').classList.remove('logged');
+  clearPayTimer();
+  toast('Шықтыңыз','info');
+}
+
+/* ── MOVIES ── */
+function setGenreFilter(g, btn) {
+  genreFilter = g;
+  document.querySelectorAll('#genre-filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMovies();
+}
+
+function renderMovies() {
+  const grid = document.getElementById('movies-grid');
+  const filtered = genreFilter === 'all' ? MOVIES : MOVIES.filter(m => m.genre === genreFilter);
+  grid.innerHTML = filtered.map(m => `
+    <div class="movie-card${selectedMovie && selectedMovie.id===m.id?' selected':''}" onclick="selectMovie(${m.id})">
+      <div class="movie-poster" style="background:${movieBg(m.genre)}">
+        <span>${m.emoji}</span>
+        <div class="movie-rating-badge"><i class="ti ti-star-filled" style="font-size:8px;"></i>${m.rating}</div>
+      </div>
+      <div class="movie-info">
+        <div class="movie-name">${m.name}</div>
+        <div class="movie-meta">
+          <span class="movie-genre">${genreLabel(m.genre)}</span>
+          <span>${m.year}</span>
+        </div>
+      </div>
+      <div class="movie-selected-banner"><i class="ti ti-check" style="font-size:10px;margin-right:3px;"></i>ТАҢДАЛДЫ</div>
+    </div>
+  `).join('');
+
+  updateMovieDetail();
+}
+
+function movieBg(genre) {
+  const map = {
+    action: 'linear-gradient(135deg,#1a0a2e,#2d1a0e)',
+    scifi:  'linear-gradient(135deg,#0a1a2e,#0a2e1a)',
+    drama:  'linear-gradient(135deg,#1a1a2e,#2e1a2e)',
+    comedy: 'linear-gradient(135deg,#1a2e0a,#2e2a0a)',
+    horror: 'linear-gradient(135deg,#2e0a0a,#1a0a0a)',
+  };
+  return map[genre] || 'linear-gradient(135deg,#1a1a2e,#0a0a1a)';
+}
+
+function genreLabel(g) {
+  const map = { action:'Боевик', scifi:'Фантастика', drama:'Драма', comedy:'Комедия', horror:'Үрей' };
+  return map[g] || g;
+}
+
+function selectMovie(id) {
+  selectedMovie = MOVIES.find(m => m.id === id);
+  selectedShowtime = null;
+  renderMovies();
+  updateMovieDetail();
+  updateShowtimes();
+  toast('🎬 ' + selectedMovie.name + ' таңдалды!', 'info', 2000);
+}
+
+function updateMovieDetail() {
+  const smd = document.getElementById('smd');
+  const showtimeSection = document.getElementById('showtime-section');
+  const bookBtnWrap = document.getElementById('movie-book-btn-wrap');
+  if (!selectedMovie) {
+    smd.classList.remove('show');
+    showtimeSection.style.display = 'none';
+    bookBtnWrap.style.display = 'none';
+    return;
+  }
+  smd.classList.add('show');
+  document.getElementById('smd-emoji').textContent = selectedMovie.emoji;
+  document.getElementById('smd-title').textContent = selectedMovie.name + ' (' + selectedMovie.year + ')';
+  document.getElementById('smd-meta').textContent = genreLabel(selectedMovie.genre) + ' · ' + selectedMovie.duration;
+  const stars = Math.round(selectedMovie.rating / 2);
+  document.getElementById('smd-stars').innerHTML = '⭐'.repeat(stars) + ' ' + selectedMovie.rating + '/10';
+  showtimeSection.style.display = 'block';
+  bookBtnWrap.style.display = selectedShowtime ? 'block' : 'none';
+}
+
+function updateShowtimes() {
+  const row = document.getElementById('showtime-row');
+  row.innerHTML = SHOWTIMES.map(t =>
+    `<button class="showtime-btn${selectedShowtime===t?' active':''}" onclick="selectShowtime('${t}')">${t}</button>`
+  ).join('');
+}
+
+function selectShowtime(t) {
+  selectedShowtime = t;
+  updateShowtimes();
+  document.getElementById('movie-book-btn-wrap').style.display = 'block';
+  toast('⏰ ' + t + ' сеансы таңдалды', 'info', 1500);
+}
+
+function openTrailer() {
+  if (!selectedMovie) return;
+  const query = encodeURIComponent(selectedMovie.name + ' official trailer');
+  window.open('https://www.youtube.com/results?search_query=' + query, '_blank');
+}
+
+/* ── SAVED CARDS ── */
+function renderSavedCards() {
+  const row  = document.getElementById('saved-cards-row');
+  const list = document.getElementById('saved-cards-list');
+  const cards = (data.savedCards || []).filter(c => c.owner === currentUser?.u);
+  if (!cards.length) { row.style.display = 'none'; return; }
+  row.style.display = 'block';
+  list.innerHTML = cards.map((c,i) =>
+    `<button class="btn btn-sm" onclick="useSavedCard(${i})" style="font-size:11px;gap:5px;">
+      <i class="ti ti-credit-card" style="color:var(--accent)"></i>···· ${c.last4}
+    </button>`
+  ).join('');
+}
+
+function useSavedCard(idx) {
+  const cards = (data.savedCards || []).filter(c => c.owner === currentUser?.u);
+  if (!cards[idx]) return;
+  document.getElementById('card-num').value = '•••• •••• •••• ' + cards[idx].last4;
+  document.getElementById('card-exp').value = cards[idx].exp;
+  document.getElementById('cv-num').textContent = '•••• •••• •••• ' + cards[idx].last4;
+  document.getElementById('cv-exp').textContent = cards[idx].exp;
+  toast('Карта таңдалды','info',2000);
+}
+
+/* ── PROMO CODE ── */
+const promoCodes = { 'CINEMAX10': 10, 'MOVIE20': 20, 'VIP50': 50 };
+
+function applyPromo() {
+  const code  = document.getElementById('promo-input').value.trim().toUpperCase();
+  const msgEl = document.getElementById('promo-msg');
+  if (!code) { msgEl.innerHTML = '<div class="msg msg-err"><i class="ti ti-x"></i>Промокод енгізіңіз</div>'; return; }
+  const disc = promoCodes[code];
+  if (!disc) { msgEl.innerHTML = '<div class="msg msg-err"><i class="ti ti-x"></i>Промокод жарамсыз</div>'; promoApplied=false; promoDiscount=0; updatePayTotal(); return; }
+  promoApplied = true; promoDiscount = disc;
+  msgEl.innerHTML = `<div class="msg msg-ok"><i class="ti ti-circle-check"></i>${disc}% жеңілдік қолданылды!</div>`;
+  document.getElementById('promo-receipt-row').style.display = 'flex';
+  document.getElementById('promo-discount-val').textContent = '-' + disc + '%';
+  updatePayTotal();
+  toast('🎉 Промокод жұмыс істейді!','ok',2500);
+}
+
+function updatePayTotal() {
+  if (!selectedSeats.length) return;
+  const base  = data.price * selectedSeats.length;
+  const final = promoApplied ? Math.round(base * (1 - promoDiscount/100)) : base;
+  document.getElementById('pay-total').textContent = final.toLocaleString() + ' ₸';
+}
+
+/* ── SEATS ── */
+function setSeatFilter(f, btn) {
+  seatFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+function filterSeat(val) { applyFilters(val); }
+function applyFilters(search) {
+  if (search === undefined) search = document.getElementById('seat-search').value;
+  document.querySelectorAll('#seats-grid .seat').forEach((el,i) => {
+    const isBooked = !!data.seats[i];
+    let show = true;
+    if (seatFilter==='free'   && isBooked)  show = false;
+    if (seatFilter==='booked' && !isBooked) show = false;
+    if (search && !String(i+1).includes(search)) show = false;
+    el.classList.toggle('hidden', !show);
+  });
+}
+
+function updateSeatBadges() {
+  const free  = data.seats.filter(s=>!s).length;
+  const taken = data.seats.filter(s=>s).length;
+  document.getElementById('badge-free').innerHTML  = `<i class="ti ti-circle-check" style="font-size:11px;"></i>${free} бос`;
+  document.getElementById('badge-taken').innerHTML = `<i class="ti ti-circle-x" style="font-size:11px;"></i>${taken} брондалған`;
+  const selBadge = document.getElementById('badge-sel');
+  if (selectedSeats.length > 0) {
+    selBadge.style.display = 'inline-flex';
+    selBadge.innerHTML = `<i class="ti ti-check" style="font-size:11px;"></i>${selectedSeats.length} таңдалған`;
+  } else {
+    selBadge.style.display = 'none';
+  }
+}
+
+function renderSeats() {
+  // Check movie selection
+  const noMovie = document.getElementById('book-nomovie');
+  const moviePill = document.getElementById('book-movie-pill');
+  if (!selectedMovie || !selectedShowtime) {
+    noMovie.style.display = 'flex';
+    moviePill.style.display = 'none';
+  } else {
+    noMovie.style.display = 'none';
+    moviePill.style.display = 'flex';
+    document.getElementById('book-movie-name').textContent = selectedMovie.name;
+    document.getElementById('book-showtime-pill').textContent = selectedShowtime;
+  }
+
+  document.getElementById('book-noauth').style.display = currentUser ? 'none' : 'flex';
+  document.getElementById('price-display').textContent = data.price.toLocaleString();
+  updateSeatBadges();
+  updateMultiSelBar();
+
+  const grid = document.getElementById('seats-grid');
+  grid.innerHTML = '';
+  data.seats.forEach((s,i) => {
+    const div = document.createElement('div');
+    const isSel = selectedSeats.includes(i);
+    div.className = 'seat' + (s ? ' booked' : '') + (isSel ? ' selected' : '');
+    div.innerHTML = `<i class="ti ti-armchair"></i><span class="seat-num">${i+1}</span>`;
+    if (!s) div.onclick = () => toggleSeat(i);
+    if (s)  div.title = s + ' брондады';
+    grid.appendChild(div);
+  });
+  applyFilters();
+}
+
+function toggleSeat(i) {
+  if (!currentUser) { toast('Брондау үшін алдымен кіріңіз!','err'); return; }
+  if (!selectedMovie || !selectedShowtime) { toast('Алдымен фильм таңдаңыз!','err'); showScreen('movies'); return; }
+  
+  const idx = selectedSeats.indexOf(i);
+  if (idx === -1) {
+    selectedSeats.push(i);
+  } else {
+    selectedSeats.splice(idx, 1);
+  }
+
+  // Re-render seats to update selection
+  const grid = document.getElementById('seats-grid');
+  data.seats.forEach((s,j) => {
+    const seatEl = grid.children[j];
+    if (!seatEl) return;
+    const isSel = selectedSeats.includes(j);
+    seatEl.className = 'seat' + (s ? ' booked' : '') + (isSel ? ' selected' : '');
+  });
+
+  updateSeatBadges();
+  updateMultiSelBar();
+}
+
+function updateMultiSelBar() {
+  const bar   = document.getElementById('multi-sel-bar');
+  const chips = document.getElementById('multi-sel-chips');
+  const total = document.getElementById('multi-sel-total');
+  const btnBook   = document.getElementById('btn-book');
+  const btnCancel = document.getElementById('btn-cancel');
+
+  if (!selectedSeats.length) {
+    bar.classList.remove('show');
+    btnBook.style.display = 'none';
+    btnCancel.style.display = 'none';
+    return;
+  }
+  bar.classList.add('show');
+  chips.innerHTML = selectedSeats.slice().sort((a,b)=>a-b).map(i =>
+    `<span class="sel-chip">${i+1}<button onclick="removeSeatChip(${i})">✕</button></span>`
+  ).join('');
+  const tot = data.price * selectedSeats.length;
+  const fin = promoApplied ? Math.round(tot*(1-promoDiscount/100)) : tot;
+  total.innerHTML = `<strong>${fin.toLocaleString()} ₸</strong>`;
+  btnBook.style.display   = 'inline-flex';
+  btnCancel.style.display = 'inline-flex';
+}
+
+function removeSeatChip(i) {
+  selectedSeats = selectedSeats.filter(s => s !== i);
+  const grid = document.getElementById('seats-grid');
+  data.seats.forEach((s,j) => {
+    const seatEl = grid.children[j];
+    if (!seatEl) return;
+    const isSel = selectedSeats.includes(j);
+    seatEl.className = 'seat' + (s ? ' booked' : '') + (isSel ? ' selected' : '');
+  });
+  updateSeatBadges();
+  updateMultiSelBar();
+}
+
+function goPayment() {
+  if (!selectedSeats.length || !currentUser) return;
+  showScreen('payment');
+}
+
+function cancelSelected() {
+  selectedSeats = [];
+  renderSeats();
+}
+
+/* ── PAYMENT TIMER ── */
+function startPayTimer() {
+  clearPayTimer();
+  let secs = 600;
+  const el = document.getElementById('pay-timer-val');
+  payTimerInterval = setInterval(() => {
+    secs--;
+    if (secs <= 0) {
+      clearPayTimer(); el.textContent = '0:00'; el.classList.add('urgent');
+      toast('Уақыт бітті! Орынды қайта таңдаңыз.','err'); return;
+    }
+    const m = Math.floor(secs/60), s = secs%60;
+    el.textContent = m + ':' + String(s).padStart(2,'0');
+    el.classList.toggle('urgent', secs<=60);
+  }, 1000);
+}
+function clearPayTimer() {
+  if (payTimerInterval) { clearInterval(payTimerInterval); payTimerInterval = null; }
+}
+
+function renderPayForm() {
+  const nosel = document.getElementById('pay-nosel');
+  const form  = document.getElementById('pay-form');
+  document.getElementById('pay-msg').innerHTML = '';
+  if (!selectedSeats.length || !currentUser) {
+    nosel.style.display='flex'; form.style.display='none'; clearPayTimer(); return;
+  }
+  nosel.style.display = 'none'; form.style.display = 'block';
+  const seatsList = selectedSeats.slice().sort((a,b)=>a-b).map(i=>i+1).join(', ');
+  document.getElementById('pay-movie').textContent    = selectedMovie ? selectedMovie.name : '—';
+  document.getElementById('pay-seat').textContent     = seatsList + '-орын';
+  document.getElementById('pay-showtime').textContent = selectedShowtime || '—';
+  document.getElementById('pay-user').textContent     = currentUser.u;
+  promoApplied = false; promoDiscount = 0;
+  document.getElementById('promo-receipt-row').style.display = 'none';
+  document.getElementById('promo-input').value = '';
+  document.getElementById('promo-msg').innerHTML = '';
+  updatePayTotal();
+  startPayTimer();
+  renderSavedCards();
+}
+
+function fmtCard(el) { let v=el.value.replace(/\D/g,'').slice(0,16); el.value=v.replace(/(.{4})/g,'$1 ').trim(); }
+function fmtExp(el)  { let v=el.value.replace(/\D/g,'').slice(0,4); if(v.length>2) v=v.slice(0,2)+'/'+v.slice(2); el.value=v; }
+
+function updateCardVisual() {
+  const num  = document.getElementById('card-num').value || '';
+  const exp  = document.getElementById('card-exp').value || '';
+  const disp = num.padEnd(19,'•').split('').map((c,i)=>[4,9,14].includes(i)?' ':c).join('');
+  document.getElementById('cv-num').textContent = disp.slice(0,19) || '•••• •••• •••• ••••';
+  document.getElementById('cv-exp').textContent = exp || 'MM/YY';
+}
+
+function processPayment() {
+  const num = document.getElementById('card-num').value.replace(/[\s•]/g,'');
+  const exp = document.getElementById('card-exp').value;
+  const cvv = document.getElementById('card-cvv').value;
+  if (num.length < 16) { toast('Карта нөмірін дұрыс енгізіңіз!','err'); return; }
+  if (exp.length < 5)  { toast('Мерзімді енгізіңіз!','err'); return; }
+  if (cvv.length < 3)  { toast('CVV енгізіңіз!','err'); return; }
+
+  if (document.getElementById('save-card-cb').checked && currentUser) {
+    const last4 = num.slice(-4);
+    if (!data.savedCards) data.savedCards = [];
+    if (!data.savedCards.find(c => c.owner===currentUser.u && c.last4===last4)) {
+      data.savedCards.push({owner: currentUser.u, last4, exp});
+    }
+  }
+
+  const basePrice  = data.price * selectedSeats.length;
+  const finalPrice = promoApplied ? Math.round(basePrice*(1-promoDiscount/100)) : basePrice;
+  const seatNums   = selectedSeats.slice().sort((a,b)=>a-b).map(i=>i+1);
+  
+  selectedSeats.forEach(i => { data.seats[i] = currentUser.u; });
+  seatNums.forEach(sn => {
+    data.bookings.push({
+      user: currentUser.u,
+      seat: sn,
+      movie: selectedMovie ? selectedMovie.name : '—',
+      showtime: selectedShowtime || '—',
+      price: Math.round(finalPrice / seatNums.length),
+      date: new Date().toLocaleDateString('kk-KZ'),
+      promo: promoApplied ? promoDiscount : 0
+    });
+  });
+  save();
+  clearPayTimer();
+
+  const seatsLabel = seatNums.join(', ');
+  selectedSeats = [];
+  promoApplied = false; promoDiscount = 0;
+  document.getElementById('pay-form').style.display = 'none';
+  document.getElementById('pay-msg').innerHTML = `<div class="msg msg-ok"><i class="ti ti-circle-check"></i>Төлем сәтті! ${seatsLabel}-орындар брондалды.</div>`;
+
+  addActivity(currentUser.u + ' · ' + seatsLabel + '-орын брондады', 'ok');
+  launchConfetti();
+  toast('🎉 Брондалды! Орындар: ' + seatsLabel,'ok',4000);
+  updateHomeMiniStats();
+}
+
+/* ── MY BOOKINGS ── */
+function renderMyBookings() {
+  const el = document.getElementById('my-bookings-list');
+  if (!currentUser) { el.innerHTML = '<div class="alert-pill"><i class="ti ti-alert-circle"></i>Алдымен кіріңіз.</div>'; return; }
+  const mine = data.bookings.filter(b => b.user===currentUser.u);
+  if (!mine.length) { el.innerHTML = '<div class="empty"><i class="ti ti-ticket"></i>Броньдарыңыз жоқ.</div>'; return; }
+  el.innerHTML = '<div class="booking-list">' + mine.map((b,idx) =>
+    `<div class="booking-item">
+      <div class="booking-item-top">
+        <span class="booking-seat"><i class="ti ti-armchair"></i>${b.seat}-орын${b.movie?' · '+b.movie:''}</span>
+        <span class="booking-price">${b.price.toLocaleString()} ₸${b.promo ? ' <span style="font-size:10px;color:var(--teal);">(-'+b.promo+'%)</span>' : ''}</span>
+      </div>
+      <div class="booking-item-bottom">
+        <span class="booking-date"><i class="ti ti-calendar" style="font-size:11px;margin-right:3px;"></i>${b.date}${b.showtime?' · '+b.showtime:''}</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="wish-btn" onclick="toggleWish(this)" title="Таңдаулыларға"><i class="ti ti-heart"></i></button>
+          <button class="btn btn-sm" onclick="toggleQR(${idx})" style="font-size:10px;"><i class="ti ti-qrcode"></i>QR</button>
+        </div>
+      </div>
+      <div id="qr-${idx}" style="display:none;">
+        <div class="qr-wrap">
+          <div class="qr-svg-box">${generateQRSVG(b.user,b.seat,b.date)}</div>
+          <div class="qr-info">
+            <strong>✓ Брондалған билет</strong>
+            ${b.user} · ${b.seat}-орын<br>${b.date}${b.showtime?' · '+b.showtime:''}<br>${b.price.toLocaleString()} ₸${b.movie?'<br>'+b.movie:''}
+          </div>
+        </div>
+      </div>
+    </div>`
+  ).join('') + '</div>';
+}
+
+function toggleQR(idx) {
+  const el = document.getElementById('qr-'+idx);
+  el.style.display = el.style.display==='none' ? 'block' : 'none';
+}
+
+function toggleWish(btn) {
+  btn.classList.toggle('wished');
+  const wished = btn.classList.contains('wished');
+  btn.innerHTML = wished ? '<i class="ti ti-heart-filled"></i>' : '<i class="ti ti-heart"></i>';
+  toast(wished ? '❤️ Таңдаулыларға қосылды' : 'Алынды','info',1800);
+}
+
+function generateQRSVG(user, seat, date) {
+  const seed = (user+seat+date).split('').reduce((a,c) => a+c.charCodeAt(0),0);
+  let cells = '';
+  const size = 10;
+  for (let r=0; r<size; r++) for (let c=0; c<size; c++) {
+    const corner = (r<3&&c<3)||(r<3&&c>=size-3)||(r>=size-3&&c<3);
+    const on = corner ? true : (((seed*(r+1)*(c+1)*37)%17)>7);
+    if (on) cells += `<rect x="${c*6}" y="${r*6}" width="5" height="5" fill="#000"/>`;
+  }
+  return `<svg width="64" height="64" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">${cells}</svg>`;
+}
+
+/* ── STATS ── */
+function renderStats() {
+  const total   = data.seats.length;
+  const booked  = data.seats.filter(s=>s).length;
+  const free    = total - booked;
+  const pct     = total ? Math.round((booked/total)*100) : 0;
+  const revenue = data.bookings.reduce((sum,b)=>sum+b.price,0);
+  document.getElementById('stat-total').textContent    = total;
+  document.getElementById('stat-free').textContent     = free;
+  document.getElementById('stat-booked').textContent   = booked;
+  document.getElementById('progress-bar').style.width  = pct + '%';
+  document.getElementById('progress-label').textContent= pct + '%';
+  document.getElementById('stat-revenue').textContent  = revenue.toLocaleString() + ' ₸';
+}
+
+function renderMiniChart() {
+  const container = document.getElementById('mini-chart');
+  const days = ['Дс','Сс','Ср','Бс','Жм','Сн','Жк'];
+  const base = data.bookings.length;
+  const vals = days.map((_,i) => Math.max(1, Math.round(Math.random()*5 + (i===days.length-1?base:0))));
+  const maxV = Math.max(...vals, 1);
+  container.innerHTML = days.map((d,i) => {
+    const h = Math.round((vals[i]/maxV)*44)+4;
+    const isToday = i===days.length-1;
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+      <div style="width:100%;height:${h}px;background:${isToday?'var(--accent)':'var(--bg4)'};border-radius:4px;transition:height 0.5s;"></div>
+      <div style="font-size:9px;color:${isToday?'var(--accent)':'var(--text3)'};font-weight:${isToday?700:500};">${d}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ── ADMIN ── */
+function adminLogin() {
+  const p = document.getElementById('admin-pass').value;
+  if (p!=='admin123') { toast('Қате пароль!','err'); return; }
+  adminIn = true;
+  document.getElementById('admin-login-card').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+  renderAdminPanel();
+  toast('Admin панелге кірдіңіз','ok');
+}
+function adminLogout() {
+  adminIn = false;
+  document.getElementById('admin-login-card').style.display = 'block';
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('admin-pass').value = '';
+}
+function resetAllBookings() {
+  if (!confirm('Барлық броньдарды тазалайсыз ба?')) return;
+  data.seats = data.seats.map(()=>null);
+  data.bookings = [];
+  save(); renderAdminPanel();
+  toast('Барлық броньдар тазаланды','info');
+}
+function renderAdminPanel() {
+  document.getElementById('seat-count-range').value = data.seats.length;
+  document.getElementById('seat-count-val').textContent = data.seats.length;
+  document.getElementById('admin-price').value = data.price;
+  document.getElementById('admin-event-name').value = data.eventName || '';
+  const grid = document.getElementById('admin-seats-grid');
+  grid.innerHTML = '';
+  data.seats.forEach((s,i) => {
+    const div = document.createElement('div');
+    div.className = 'seat' + (s?' booked':'');
+    div.innerHTML = `<i class="ti ti-armchair"></i>${i+1}<br><small style="font-size:9px;opacity:0.6;">${s?s:'бос'}</small>`;
+    if (s) {
+      div.title = s; div.style.cursor = 'pointer';
+      div.onclick = () => {
+        if (confirm(s+' броньін жою?')) {
+          data.seats[i]=null; data.bookings=data.bookings.filter(b=>!(b.user===s&&b.seat===i+1));
+          save(); renderAdminPanel(); toast('Бронь жойылды','info');
+        }
+      };
+    }
+    grid.appendChild(div);
+  });
+  const ul = document.getElementById('admin-users-list');
+  if (!data.users.length) { ul.innerHTML='<div class="empty"><i class="ti ti-users"></i>Тіркелген жоқ.</div>'; return; }
+  ul.innerHTML = data.users.map(u =>
+    `<div class="user-item">
+      <i class="ti ti-user"></i>
+      <div><div class="user-name">${u.u}</div><div class="user-contact">${u.ph||'—'}</div></div>
+      <div class="user-contact">${u.e||'—'}</div>
+    </div>`
+  ).join('');
+}
+function updateSeatCount(val) { document.getElementById('seat-count-val').textContent = val; }
+function updatePrice(val)     { if (val>0) data.price=parseInt(val); }
+function applySeatCount() {
+  const newCount = parseInt(document.getElementById('seat-count-range').value);
+  const newPrice = parseInt(document.getElementById('admin-price').value);
+  const newName  = document.getElementById('admin-event-name').value.trim();
+  if (newPrice>0) data.price = newPrice;
+  if (newName)    data.eventName = newName;
+  if (newCount !== data.seats.length) {
+    if (newCount > data.seats.length) while(data.seats.length<newCount) data.seats.push(null);
+    else data.seats = data.seats.slice(0,newCount);
+  }
+  save(); toast('Сақталды!','ok'); renderAdminPanel();
+}
+
+/* ── CONFETTI ── */
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const cols = ['#E8C14A','#F5D876','#4ECDC4','#FF6B6B','#C9A532','#fff','#9B88C9'];
+  const particles = Array.from({length:120},()=>({
+    x: Math.random()*canvas.width, y:-10,
+    vx:(Math.random()-0.5)*5, vy:Math.random()*3+2,
+    color:cols[Math.floor(Math.random()*cols.length)],
+    size:Math.random()*8+4, rot:Math.random()*360, rotv:(Math.random()-0.5)*8
+  }));
+  let frame=0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.rot+=p.rotv;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size/2); ctx.restore();
+    });
+    frame++;
+    if (frame<150) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ── INIT ── */
+renderSeats();
+renderStats();
+updateHomeMiniStats();
+renderActivity();
+</script>
+</body>
+</html>
